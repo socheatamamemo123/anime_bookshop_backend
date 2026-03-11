@@ -7,8 +7,16 @@ use MongoDB\Laravel\Eloquent\Model;
 
 class Book extends Model
 {
-    protected $connection = 'mongodb'; 
-    
+    protected $connection = 'mongodb';
+    protected $appends = ['cover_url'];
+
+    public function getCoverUrlAttribute(): string
+    {
+        $cover = $this->cover_image ?? '';
+        if (!$cover) return '';
+        return str_starts_with($cover, 'http') ? $cover : asset($cover);
+    }
+
     protected $fillable = [
         'anime_id',
         'title',

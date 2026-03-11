@@ -55,12 +55,11 @@
         <main class="flex-1 overflow-y-auto p-8">
             <h1 class="text-2xl font-semibold mb-6">Order Management</h1>
 
-            <!-- Search & Filter -->
             <div class="mb-6 flex flex-col sm:flex-row gap-4">
-                <input type="text" id="searchInput" placeholder="Search by Order ID..." 
+                <input type="text" id="searchInput" placeholder="Search by Order ID..."
                     class="px-4 py-2 bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 flex-1">
-                
-                <select id="statusFilter" onchange="applyFilters()" 
+
+                <select id="statusFilter" onchange="applyFilters()"
                     class="px-4 py-2 bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg text-white focus:outline-none focus:border-purple-500">
                     <option value="">All Status</option>
                     <option value="pending">Pending</option>
@@ -69,14 +68,13 @@
                     <option value="completed">Completed</option>
                     <option value="cancelled">Cancelled</option>
                 </select>
-                
-                <button onclick="applyFilters()" 
+
+                <button onclick="applyFilters()"
                     class="px-6 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-medium transition-colors">
                     Search
                 </button>
             </div>
 
-            <!-- Table -->
             <div class="bg-[#1a1a1a] rounded-xl border border-[#2a2a2a] overflow-hidden">
                 <table class="w-full">
                     <thead>
@@ -95,7 +93,6 @@
                 </table>
             </div>
 
-            <!-- Pagination -->
             <div id="pagination" class="mt-6 flex items-center justify-between">
                 <p class="text-gray-400 text-sm" id="paginationInfo">Showing 0 of 0 orders</p>
                 <div class="flex gap-2" id="paginationButtons"></div>
@@ -103,7 +100,7 @@
         </main>
     </div>
 
-    <!-- View Order Modal -->
+    <!-- View Modal -->
     <div id="viewModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
         <div class="bg-[#1a1a1a] rounded-xl border border-[#2a2a2a] max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div class="p-6 border-b border-[#2a2a2a] flex justify-between items-center">
@@ -116,9 +113,9 @@
         </div>
     </div>
 
-    <!-- Edit Order Modal -->
+    <!-- Edit Modal — Status only -->
     <div id="editModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-        <div class="bg-[#1a1a1a] rounded-xl border border-[#2a2a2a] max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div class="bg-[#1a1a1a] rounded-xl border border-[#2a2a2a] max-w-md w-full">
             <div class="p-6 border-b border-[#2a2a2a] flex justify-between items-center">
                 <h2 class="text-xl font-semibold">Edit Order</h2>
                 <button onclick="closeModal('editModal')" class="text-gray-400 hover:text-white">
@@ -128,39 +125,23 @@
             <div class="p-6">
                 <form id="editForm" onsubmit="saveEdit(event)">
                     <input type="hidden" id="editOrderId">
-                    
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-gray-400 text-sm mb-2">Customer ID</label>
-                            <input type="text" id="editUserId" 
-                                class="w-full px-4 py-2 bg-[#252525] border border-[#2a2a2a] rounded-lg text-white focus:outline-none focus:border-purple-500">
-                        </div>
-                        
-                        <div>
-                            <label class="block text-gray-400 text-sm mb-2">Status</label>
-                            <select id="editStatus" 
-                                class="w-full px-4 py-2 bg-[#252525] border border-[#2a2a2a] rounded-lg text-white focus:outline-none focus:border-purple-500">
-                                <option value="pending">Pending</option>
-                                <option value="processing">Processing</option>
-                                <option value="shipped">Shipped</option>
-                                <option value="completed">Completed</option>
-                                <option value="cancelled">Cancelled</option>
-                            </select>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-gray-400 text-sm mb-2">Total Price ($)</label>
-                            <input type="number" step="0.01" id="editTotalPrice" 
-                                class="w-full px-4 py-2 bg-[#252525] border border-[#2a2a2a] rounded-lg text-white focus:outline-none focus:border-purple-500">
-                        </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-400 text-sm mb-2">Status</label>
+                        <select id="editStatus"
+                            class="w-full px-4 py-2 bg-[#252525] border border-[#2a2a2a] rounded-lg text-white focus:outline-none focus:border-purple-500">
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
                     </div>
-                    
-                    <div class="mt-6 flex gap-3">
-                        <button type="button" onclick="closeModal('editModal')" 
+                    <div class="flex gap-3 mt-6">
+                        <button type="button" onclick="closeModal('editModal')"
                             class="flex-1 px-4 py-2 bg-[#252525] text-gray-300 rounded-lg hover:bg-[#333] transition-colors">
                             Cancel
                         </button>
-                        <button type="submit" 
+                        <button type="submit"
                             class="flex-1 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-medium transition-colors">
                             Save Changes
                         </button>
@@ -170,7 +151,7 @@
         </div>
     </div>
 
-    <!-- Delete Confirmation Modal -->
+    <!-- Delete Modal -->
     <div id="deleteModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
         <div class="bg-[#1a1a1a] rounded-xl border border-[#2a2a2a] max-w-md w-full p-6">
             <div class="text-center mb-6">
@@ -178,14 +159,14 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                 </div>
                 <h3 class="text-xl font-semibold text-white mb-2">Delete Order?</h3>
-                <p class="text-gray-400">Are you sure you want to delete this order? This action cannot be undone.</p>
+                <p class="text-gray-400">This action cannot be undone.</p>
             </div>
             <div class="flex gap-3">
-                <button onclick="closeModal('deleteModal')" 
+                <button onclick="closeModal('deleteModal')"
                     class="flex-1 px-4 py-2 bg-[#252525] text-gray-300 rounded-lg hover:bg-[#333] transition-colors">
                     Cancel
                 </button>
-                <button onclick="confirmDelete()" 
+                <button onclick="confirmDelete()"
                     class="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors">
                     Delete
                 </button>
@@ -198,80 +179,68 @@
         if (!token) window.location.href = '/admin/login';
 
         const user = JSON.parse(localStorage.getItem('user') || '{}');
-        document.getElementById('userName').textContent = user.name || 'Admin';
-        document.getElementById('userEmail').textContent = user.email || '';
+        document.getElementById('userName').textContent    = user.name  || 'Admin';
+        document.getElementById('userEmail').textContent   = user.email || '';
         document.getElementById('userInitial').textContent = (user.name || 'A').charAt(0).toUpperCase();
 
         function logout() { localStorage.clear(); window.location.href = '/admin/login'; }
 
         const statusColors = {
-            pending: 'bg-yellow-500/10 text-yellow-500 border-yellow-500/30',
+            pending:    'bg-yellow-500/10 text-yellow-500 border-yellow-500/30',
             processing: 'bg-blue-500/10 text-blue-500 border-blue-500/30',
-            completed: 'bg-green-500/10 text-green-500 border-green-500/30',
-            shipped: 'bg-purple-500/10 text-purple-500 border-purple-500/30',
-            cancelled: 'bg-red-500/10 text-red-500 border-red-500/30',
+            completed:  'bg-green-500/10 text-green-500 border-green-500/30',
+            shipped:    'bg-purple-500/10 text-purple-500 border-purple-500/30',
+            cancelled:  'bg-red-500/10 text-red-500 border-red-500/30',
         };
 
-        let currentPage = 1;
+        let currentPage   = 1;
         let currentStatus = '';
         let currentSearch = '';
         let deleteOrderId = null;
 
         async function loadOrders(page = 1, status = '', search = '') {
+            currentPage   = page;
+            currentStatus = status;
+            currentSearch = search;
+
+            const params = new URLSearchParams({ page });
+            if (status) params.append('status', status);
+            if (search) params.append('search', search);
+
             try {
-                currentPage = page;
-                currentStatus = status;
-                currentSearch = search;
-
-                const params = new URLSearchParams();
-                params.append('page', page);
-                if (status) params.append('status', status);
-                if (search) params.append('search', search);
-
-                const res = await fetch(`/api/orders?${params.toString()}`, { 
-                    headers: { 
-                        'Authorization': `Bearer ${token}`,
-                        'Accept': 'application/json'
-                    } 
+                const res = await fetch(`/api/orders?${params}`, {
+                    headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/json' }
                 });
-                
+
+                if (res.status === 401) { logout(); return; }
+
                 const data = await res.json();
+                if (!data.success) throw new Error(data.message);
 
-                if (!data.success) {
-                    throw new Error(data.message || 'Failed to load orders');
-                }
-
-                const orders = data.data.data || [];
-                const pagination = data.data;
-                
-                renderOrders(orders);
-                renderPagination(pagination);
-                
-            } catch (e) { 
-                console.error('Error loading orders:', e);
-                document.getElementById('ordersTable').innerHTML = `<tr><td colspan="6" class="px-6 py-8 text-center text-red-500">Error: ${e.message}</td></tr>`;
+                renderOrders(data.data.data || []);
+                renderPagination(data.data);
+            } catch (e) {
+                document.getElementById('ordersTable').innerHTML =
+                    `<tr><td colspan="6" class="px-6 py-8 text-center text-red-500">Error: ${e.message}</td></tr>`;
             }
         }
 
         function renderOrders(orders) {
             const tbody = document.getElementById('ordersTable');
-            
-            if (orders.length === 0) {
+            if (!orders.length) {
                 tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-gray-500">No orders found</td></tr>';
                 return;
             }
-
             tbody.innerHTML = orders.map(order => {
-                const orderId = order.id || order._id;
-                const userId = order.user_id || 'Guest';
-                const date = order.created_at ? new Date(order.created_at).toLocaleDateString() : 'N/A';
-                const price = parseFloat(order.total_price || 0).toFixed(2);
-                const status = order.status || 'pending';
-                
+                const orderId  = order.id || order._id;
+                const customer = order.customer_name || order.user_id || 'Guest';
+                const date     = order.created_at ? new Date(order.created_at).toLocaleDateString() : 'N/A';
+                const price    = parseFloat(order.total_price || order.total || 0).toFixed(2);
+                const status   = order.status || 'pending';
                 return `
                 <tr class="border-b border-[#2a2a2a] hover:bg-[#252525]">
                     <td class="px-6 py-4 font-medium">#ORD-${String(orderId).slice(-6)}</td>
-                    <td class="px-6 py-4 text-gray-300">${userId}</td>
+                    <td class="px-6 py-4 text-gray-300">${customer}</td>
                     <td class="px-6 py-4 text-gray-300">${date}</td>
                     <td class="px-6 py-4 font-medium">$${price}</td>
                     <td class="px-6 py-4">
@@ -290,91 +259,72 @@
                             </button>
                         </div>
                     </td>
-                </tr>
-                `;
+                </tr>`;
             }).join('');
         }
 
         function renderPagination(pagination) {
-            const info = document.getElementById('paginationInfo');
-            const buttons = document.getElementById('paginationButtons');
-            
-            const from = pagination.from || 0;
-            const to = pagination.to || 0;
-            const total = pagination.total || 0;
-            
-            info.textContent = `Showing ${from} to ${to} of ${total} orders`;
+            document.getElementById('paginationInfo').textContent =
+                `Showing ${pagination.from || 0} to ${pagination.to || 0} of ${pagination.total || 0} orders`;
 
             let html = '';
-            
-            if (pagination.current_page > 1) {
-                html += `<button onclick="loadOrders(${pagination.current_page - 1}, currentStatus, currentSearch)" class="px-4 py-2 bg-[#252525] text-gray-300 rounded-lg hover:bg-[#333] transition-colors">Previous</button>`;
-            }
-            
+            if (pagination.current_page > 1)
+                html += `<button onclick="loadOrders(${pagination.current_page - 1}, currentStatus, currentSearch)" class="px-4 py-2 bg-[#252525] text-gray-300 rounded-lg hover:bg-[#333]">Previous</button>`;
+
             for (let i = 1; i <= pagination.last_page; i++) {
-                if (i === pagination.current_page) {
-                    html += `<button class="px-4 py-2 bg-purple-600 text-white rounded-lg">${i}</button>`;
-                } else {
-                    html += `<button onclick="loadOrders(${i}, currentStatus, currentSearch)" class="px-4 py-2 bg-[#252525] text-gray-300 rounded-lg hover:bg-[#333] transition-colors">${i}</button>`;
-                }
+                html += `<button onclick="loadOrders(${i}, currentStatus, currentSearch)"
+                    class="px-4 py-2 rounded-lg ${i === pagination.current_page ? 'bg-purple-600 text-white' : 'bg-[#252525] text-gray-300 hover:bg-[#333]'}">${i}</button>`;
             }
-            
-            if (pagination.current_page < pagination.last_page) {
-                html += `<button onclick="loadOrders(${pagination.current_page + 1}, currentStatus, currentSearch)" class="px-4 py-2 bg-[#252525] text-gray-300 rounded-lg hover:bg-[#333] transition-colors">Next</button>`;
-            }
-            
-            buttons.innerHTML = html;
+
+            if (pagination.current_page < pagination.last_page)
+                html += `<button onclick="loadOrders(${pagination.current_page + 1}, currentStatus, currentSearch)" class="px-4 py-2 bg-[#252525] text-gray-300 rounded-lg hover:bg-[#333]">Next</button>`;
+
+            document.getElementById('paginationButtons').innerHTML = html;
         }
 
         function applyFilters() {
-            const status = document.getElementById('statusFilter').value;
-            const search = document.getElementById('searchInput').value;
-            loadOrders(1, status, search);
+            loadOrders(1, document.getElementById('statusFilter').value, document.getElementById('searchInput').value);
         }
 
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.add('hidden');
-        }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
         async function viewOrder(id) {
             try {
                 const res = await fetch(`/api/orders/${id}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
-                
+                if (res.status === 401) { logout(); return; }
                 const data = await res.json();
                 if (!data.success) throw new Error(data.message);
-                
+
                 const order = data.data;
                 const items = order.items || [];
-                
+
                 document.getElementById('viewModalTitle').textContent = `Order #ORD-${String(order.id || order._id).slice(-6)}`;
-                
-                let itemsHtml = items.length ? items.map(item => `
-                    <div class="flex justify-between py-2 border-b border-[#2a2a2a]">
-                        <div>
-                            <p class="text-white font-medium">${item.book?.title || 'Unknown Book'}</p>
-                            <p class="text-gray-400 text-sm">Qty: ${item.quantity}</p>
-                        </div>
-                        <p class="text-white">$${parseFloat(item.book?.price || 0).toFixed(2)}</p>
-                    </div>
-                `).join('') : '<p class="text-gray-500 italic">No items</p>';
-                
                 document.getElementById('viewModalContent').innerHTML = `
                     <div class="space-y-4">
                         <div class="grid grid-cols-2 gap-4">
-                            <div><p class="text-gray-400 text-sm">Customer</p><p class="text-white font-medium">${order.user_id || 'Guest'}</p></div>
+                            <div><p class="text-gray-400 text-sm">Customer</p><p class="text-white font-medium">${order.customer_name || order.user_id || 'Guest'}</p></div>
+                            <div><p class="text-gray-400 text-sm">Email</p><p class="text-white">${order.customer_email || '-'}</p></div>
+                            <div><p class="text-gray-400 text-sm">Phone</p><p class="text-white">${order.customer_phone || '-'}</p></div>
                             <div><p class="text-gray-400 text-sm">Status</p><span class="px-3 py-1 rounded-full text-xs border ${statusColors[order.status] || ''}">${order.status}</span></div>
                             <div><p class="text-gray-400 text-sm">Date</p><p class="text-white">${new Date(order.created_at).toLocaleString()}</p></div>
-                            <div><p class="text-gray-400 text-sm">Total</p><p class="text-white font-bold text-lg">$${parseFloat(order.total_price || 0).toFixed(2)}</p></div>
+                            <div><p class="text-gray-400 text-sm">Total</p><p class="text-white font-bold text-lg">$${parseFloat(order.total_price || order.total || 0).toFixed(2)}</p></div>
+                            <div class="col-span-2"><p class="text-gray-400 text-sm">Shipping Address</p><p class="text-white">${order.shipping_address || '-'}</p></div>
                         </div>
                         <div class="border-t border-[#2a2a2a] pt-4">
                             <h3 class="font-semibold mb-3">Items</h3>
-                            ${itemsHtml}
+                            ${items.length ? items.map(item => `
+                                <div class="flex justify-between py-2 border-b border-[#2a2a2a]">
+                                    <div>
+                                        <p class="text-white font-medium">${item.book?.title || 'Book'}</p>
+                                        <p class="text-gray-400 text-sm">Qty: ${item.quantity} × $${parseFloat(item.unit_price || 0).toFixed(2)}</p>
+                                    </div>
+                                    <p class="text-white">$${parseFloat(item.subtotal || 0).toFixed(2)}</p>
+                                </div>
+                            `).join('') : '<p class="text-gray-500 italic">No items</p>'}
                         </div>
-                    </div>
-                `;
-                
+                    </div>`;
                 document.getElementById('viewModal').classList.remove('hidden');
             } catch (e) {
                 alert('Failed to load order: ' + e.message);
@@ -386,17 +336,12 @@
                 const res = await fetch(`/api/orders/${id}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
-                
+                if (res.status === 401) { logout(); return; }
                 const data = await res.json();
                 if (!data.success) throw new Error(data.message);
-                
-                const order = data.data;
-                
-                document.getElementById('editOrderId').value = order.id || order._id;
-                document.getElementById('editUserId').value = order.user_id || '';
-                document.getElementById('editStatus').value = order.status || 'pending';
-                document.getElementById('editTotalPrice').value = order.total_price || 0;
-                
+
+                document.getElementById('editOrderId').value = data.data.id || data.data._id;
+                document.getElementById('editStatus').value  = data.data.status || 'pending';
                 document.getElementById('editModal').classList.remove('hidden');
             } catch (e) {
                 alert('Failed to load order: ' + e.message);
@@ -406,13 +351,6 @@
         async function saveEdit(e) {
             e.preventDefault();
             const id = document.getElementById('editOrderId').value;
-            
-            const body = {
-                user_id: document.getElementById('editUserId').value,
-                status: document.getElementById('editStatus').value,
-                total_price: parseFloat(document.getElementById('editTotalPrice').value)
-            };
-            
             try {
                 const res = await fetch(`/api/orders/${id}`, {
                     method: 'PUT',
@@ -420,15 +358,13 @@
                         'Content-Type': 'application/json',
                         'Authorization': `Bearer ${token}`
                     },
-                    body: JSON.stringify(body)
+                    body: JSON.stringify({ status: document.getElementById('editStatus').value })
                 });
-                
+                if (res.status === 401) { logout(); return; }
                 const data = await res.json();
                 if (!data.success) throw new Error(data.message);
-                
                 closeModal('editModal');
                 loadOrders(currentPage, currentStatus, currentSearch);
-                alert('Order updated successfully');
             } catch (e) {
                 alert('Failed to update: ' + e.message);
             }
@@ -441,27 +377,23 @@
 
         async function confirmDelete() {
             if (!deleteOrderId) return;
-            
             try {
                 const res = await fetch(`/api/orders/${deleteOrderId}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
-                
+                if (res.status === 401) { logout(); return; }
                 const data = await res.json();
                 if (!data.success) throw new Error(data.message);
-                
                 closeModal('deleteModal');
                 loadOrders(currentPage, currentStatus, currentSearch);
-                alert('Order deleted successfully');
             } catch (e) {
                 alert('Failed to delete: ' + e.message);
             }
-            
             deleteOrderId = null;
         }
 
-        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+        document.getElementById('searchInput').addEventListener('keypress', e => {
             if (e.key === 'Enter') applyFilters();
         });
 

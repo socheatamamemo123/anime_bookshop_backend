@@ -15,18 +15,27 @@ class DashboardController extends Controller
         $totalOrders = Order::count();
 
         // Revenue from completed orders
-        $revenue = Order::where('status', 'completed')->sum('total_price') / 100;
+        $revenue = Order::where('status', 'completed')->sum('total_price');
 
-        // Growth calculation
-        $lastMonth = Carbon::now()->subMonth();
-        $previousMonth = Carbon::now()->subMonths(2);
+        // Growth calculation (comparing full calendar months)
+        $now = Carbon::now();
+        $startOfThisMonth = $now->copy()->startOfMonth();
+        $startOfLastMonth = $now->copy()->subMonth()->startOfMonth();
+        $endOfLastMonth   = $startOfThisMonth->copy()->subSecond();
+        $startOfTwoMonthsAgo = $startOfLastMonth->copy()->subMonth();
+        $endOfTwoMonthsAgo   = $startOfLastMonth->copy()->subSecond();
 
-        $lastMonthOrders = Order::where('created_at', '>=', $lastMonth)->count();
-        $previousMonthOrders = Order::whereBetween('created_at', [$previousMonth, $lastMonth])->count();
+        $lastMonthOrders = Order::whereBetween('created_at', [
+            $startOfLastMonth, $endOfLastMonth
+        ])->count();
+
+        $previousMonthOrders = Order::whereBetween('created_at', [
+            $startOfTwoMonthsAgo, $endOfTwoMonthsAgo
+        ])->count();
 
         $growth = $previousMonthOrders > 0
             ? round((($lastMonthOrders - $previousMonthOrders) / $previousMonthOrders) * 100)
-            : 0;
+            : ($lastMonthOrders > 0 ? 100 : 0);
 
         // Recent orders with book details
         $recentOrders = Order::orderBy('created_at', 'desc')->limit(5)->get();
@@ -47,11 +56,11 @@ class DashboardController extends Controller
         return response()->json([
             'success' => true,
             'data' => [
-                'total_books' => $totalBooks,
-                'total_orders' => $totalOrders,
-                'revenue' => $revenue,
-                'growth' => $growth,
-                'recent_orders' => $recentOrders,
+                'total_books'     => $totalBooks,
+                'total_orders'    => $totalOrders,
+                'revenue'         => $revenue,
+                'growth'          => $growth,
+                'recent_orders'   => $recentOrders,
                 'low_stock_books' => $lowStockBooks,
             ],
         ]);
