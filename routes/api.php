@@ -68,5 +68,8 @@ Route::middleware('auth.admin')->group(function () {
     Route::get('/orders/{order}', [OrderController::class, 'show']);
     Route::post('/orders', [OrderController::class, 'store']);
     Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
+    Route::put('/orders/{order}', [OrderController::class, 'update']); 
     Route::delete('/orders/{order}', [OrderController::class, 'destroy']); 
+
+    Route::post('/books/upload-cover', [BookController::class, 'uploadCover']);
 });

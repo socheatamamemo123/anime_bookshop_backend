@@ -4,23 +4,26 @@ namespace App\Models;
 
 use MongoDB\Laravel\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Http;
 
 class OrderItem extends Model
 {
-    protected $connection = 'mongodb'; 
-    protected $collection = 'order_items'; 
-    
+    protected $connection = 'mongodb';
+    protected $collection = 'order_items';
+
     public $timestamps = false;
 
     protected $fillable = [
         'order_id',
         'book_id',
         'quantity',
+        'unit_price',      
+        'subtotal',       
     ];
 
     protected $casts = [
-        'quantity' => 'integer',
+        'quantity'   => 'integer',
+        'unit_price' => 'float',
+        'subtotal'   => 'float',
     ];
 
     public function order(): BelongsTo

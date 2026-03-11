@@ -64,11 +64,11 @@ class OrderController extends Controller
 
                 foreach ($validated['items'] as $item) {
                     $book = Book::find($item['book_id']);
-                    
+
                     if (!$book) {
                         throw new \Exception("Book not found: {$item['book_id']}");
                     }
-                    
+
                     if ($book->stock < $item['quantity']) {
                         throw new \Exception("Insufficient stock for: {$book->title}. Available: {$book->stock}");
                     }
@@ -86,10 +86,12 @@ class OrderController extends Controller
 
                 foreach ($validated['items'] as $item) {
                     $book = Book::find($item['book_id']);
-                    
+
                     $order->items()->create([
                         'book_id' => $item['book_id'],
                         'quantity' => $item['quantity'],
+                        'unit_price' => $book->price,             
+                        'subtotal'   => $book->price * $item['quantity'],
                     ]);
 
                     $book->decrement('stock', $item['quantity']);
@@ -201,7 +203,7 @@ class OrderController extends Controller
             // foreach ($order->items as $item) {
             //     Book::find($item->book_id)?->increment('stock', $item->quantity);
             // }
-            
+
             $order->items()->delete(); // Delete order items first
             $order->delete();
 
